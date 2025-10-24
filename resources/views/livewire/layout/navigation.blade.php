@@ -33,6 +33,13 @@ new class extends Component
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    {{-- PARTICIPANTES --}}
+                    @can('viewAny', App\Models\Participante::class)
+                        <x-nav-link :href="route('participantes.index')" :active="request()->routeIs('participantes.*')" wire:navigate>
+                            {{ __('Participantes') }}
+                        </x-nav-link>
+                    @endcan
                 </div>
             </div>
 
@@ -84,6 +91,13 @@ new class extends Component
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+
+            {{-- PARTICIPANTES --}}
+            @can('viewAny', App\Models\Participante::class)
+                <x-responsive-nav-link :href="route('participantes.index')" :active="request()->routeIs('participantes.*')" wire:navigate>
+                    {{ __('Participantes') }}
+                </x-responsive-nav-link>
+            @endcan
         </div>
 
         <!-- Responsive Settings Options -->
